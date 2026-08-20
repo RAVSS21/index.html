@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECOGROW KIT — Cultiva vida en casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#E6DAB8;
+    --kraft-deep:#DBC99A;
+    --ink:#241F14;
+    --green:#26402B;
+    --green-deep:#152119;
+    --rust:#B5482D;
+    --rust-deep:#8A331F;
+    --cream:#F6F1E2;
+    --line: rgba(36,31,20,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--kraft);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--rust-deep);
+  }
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--kraft); border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-size:20px; font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo svg{width:22px; height:22px;}
+  nav ul{list-style:none; display:flex; gap:32px; font-size:14px;}
+  nav a{text-decoration:none;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:10px 20px; border-radius:2px; border:1px solid var(--ink);
+    text-decoration:none; display:inline-block; transition:all .15s ease;
+  }
+  .btn-solid{background:var(--rust); color:var(--cream); border-color:var(--rust);}
+  .btn-solid:hover{background:var(--rust-deep); border-color:var(--rust-deep);}
+  .btn-outline:hover{background:var(--ink); color:var(--kraft);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--green-deep);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    border-bottom:6px solid var(--rust);
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px;
+    padding-top:88px; padding-bottom:88px; align-items:center;
+  }
+  .hero .eyebrow{color:#D8C48A;}
+  .hero h1{
+    font-size:56px; line-height:1.02; margin:18px 0 22px;
+    color:var(--cream);
+  }
+  .hero h1 em{font-style:italic; color:#9FC98D;}
+  .hero p.lead{font-size:18px; color:#D9D3BF; max-width:44ch; margin-bottom:32px;}
+  .hero .cta-row{display:flex; gap:14px; align-items:center;}
+  .hero .cta-row .price-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:#B7AE8E;
+  }
+
+  .packet{
+    background:var(--rust); border-radius:4px; padding:28px;
+    position:relative; box-shadow:0 24px 60px rgba(0,0,0,0.35);
+    transform:rotate(2deg);
+    border:2px solid #6E2718;
+  }
+  .packet-inner{
+    border:1px dashed rgba(246,241,226,0.5); padding:26px 18px; text-align:center;
+  }
+  .packet .eyebrow{color:#F1C9A6;}
+  .packet-plant{width:78px; height:78px; margin:14px auto;}
+  .packet h3{color:var(--cream); font-size:22px; margin-bottom:4px;}
+  .packet .sub{font-size:12px; color:#F1C9A6; font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:36px; margin-top:10px;}
+
+  /* ---------- STATS (insight) ---------- */
+  .stats-section{background:var(--cream); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0;}
+  .stat-card{padding:32px 28px; border-left:1px solid var(--line);}
+  .stat-card:first-child{border-left:none;}
+  .stat-num{font-family:'Fraunces', serif; font-size:52px; font-weight:500; color:var(--green);}
+  .stat-label{font-size:14px; color:#5A5340; margin-top:8px; max-width:26ch;}
+
+  /* ---------- INCLUDES ---------- */
+  .includes-grid{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:16px;
+  }
+  .include-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:3px;
+    padding:22px 16px; text-align:left;
+  }
+  .include-card svg{width:28px; height:28px; margin-bottom:16px; color:var(--green);}
+  .include-card h4{font-family:'Fraunces', serif; font-size:16px; font-weight:500; margin-bottom:6px;}
+  .include-card p{font-size:13px; color:#5A5340;}
+
+  /* ---------- TIMELINE (signature) ---------- */
+  .timeline-section{background:var(--green-deep); color:var(--cream);}
+  .timeline-section .section-head{color:var(--cream);}
+  .timeline-section .eyebrow{color:#9FC98D;}
+  .timeline-section p.desc{color:#C7C0A6; font-size:16px; margin-top:14px;}
+
+  .tline{position:relative; padding-top:8px;}
+  .tline-track{
+    position:absolute; top:38px; left:0; right:0; height:1px;
+    background:rgba(246,241,226,0.25);
+  }
+  .tline-row{display:grid; grid-template-columns:repeat(5,1fr); position:relative;}
+  .tstop{padding-right:20px;}
+  .tstop .dot{
+    width:11px; height:11px; border-radius:50%; background:var(--rust);
+    border:2px solid var(--green-deep); position:relative; z-index:2; margin-bottom:20px;
+  }
+  .tstop .day{font-family:'IBM Plex Mono', monospace; font-size:12px; color:#9FC98D; margin-bottom:6px;}
+  .tstop h4{font-family:'Fraunces', serif; font-size:18px; font-weight:500; margin-bottom:6px;}
+  .tstop p{font-size:13px; color:#B7AE8E;}
+
+  /* ---------- WHY (insight cards) ---------- */
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line);}
+  .why-card{background:var(--kraft); padding:40px;}
+  .why-card .eyebrow{margin-bottom:14px;}
+  .why-card h3{font-size:24px; margin-bottom:12px;}
+  .why-card p{font-size:15px; color:#4B4632; max-width:42ch;}
+
+  /* ---------- PRICING ---------- */
+  .pricing-section{background:var(--cream); border-top:1px solid var(--line);}
+  .price-box{
+    background:var(--green-deep); color:var(--cream); border-radius:4px;
+    padding:48px; display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center;
+  }
+  .price-box .eyebrow{color:#9FC98D; margin-bottom:14px;}
+  .price-box h3{font-size:30px; margin-bottom:16px; color:var(--cream);}
+  .price-box p{color:#C7C0A6; font-size:15px; max-width:42ch;}
+  .price-figure{text-align:right;}
+  .price-figure .range{font-family:'Fraunces', serif; font-size:44px; color:var(--cream);}
+  .price-figure .unit{font-family:'IBM Plex Mono', monospace; font-size:12px; color:#9FC98D; margin-bottom:18px; display:block;}
+
+  /* ---------- FOOTER / CTA ---------- */
+  footer{background:var(--ink); color:var(--kraft); padding:64px 0 32px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px;}
+  footer h3{font-size:28px; color:var(--kraft); margin-bottom:14px; max-width:20ch;}
+  footer .foot-links{font-size:13px; color:#A69C7C; display:flex; gap:24px; flex-wrap:wrap;}
+  .foot-bottom{
+    border-top:1px solid rgba(230,218,184,0.15); margin-top:48px; padding-top:20px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:#7C7355;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  @media (max-width: 860px){
+    .hero .wrap{grid-template-columns:1fr; padding-top:56px; padding-bottom:56px;}
+    .hero h1{font-size:38px;}
+    .stats-grid{grid-template-columns:1fr; }
+    .stat-card{border-left:none; border-top:1px solid var(--line); padding:24px 4px;}
+    .stat-card:first-child{border-top:none;}
+    .includes-grid{grid-template-columns:repeat(2,1fr);}
+    .tline-row{grid-template-columns:1fr; row-gap:28px;}
+    .tline-track{display:none;}
+    .why-grid{grid-template-columns:1fr;}
+    .price-box{grid-template-columns:1fr; text-align:left;}
+    .price-figure{text-align:left;}
+    nav ul{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V10"/><path d="M12 10C12 6 9 4 5 4c0 4 2 7 7 7z"/><path d="M12 13c0-4 3-6 7-6 0 4-2 7-7 7z"/></svg>
+      ECOGROW KIT
+    </div>
+    <ul>
+      <li><a href="#insight">Por qué</a></li>
+      <li><a href="#includes">Qué incluye</a></li>
+      <li><a href="#timeline">Cómo crece</a></li>
+      <li><a href="#pricing">Precio</a></li>
+    </ul>
+    <a class="btn btn-solid" href="#pricing">Comprar kit</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Kit de cultivo doméstico · 100% biodegradable</div>
+      <h1>Todo lo que tu primera planta<br><em>necesita</em>, en una caja.</h1>
+      <p class="lead">Maceta biodegradable, semillas orgánicas y un manual que te guía paso a paso. Pensado para gente sin tiempo ni experiencia previa cultivando.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#pricing">Comprar kit</a>
+        <a class="btn btn-outline" href="#timeline">Ver cómo germina</a>
+        <span class="price-tag">desde ₡5,000</span>
+      </div>
+    </div>
+    <div class="packet">
+      <div class="packet-inner">
+        <div class="eyebrow">Contenido del sobre</div>
+        <svg class="packet-plant" viewBox="0 0 24 24" fill="none" stroke="#F6F1E2" stroke-width="1.2"><path d="M12 21V10"/><path d="M12 10C12 6 9 4 5 4c0 4 2 7 7 7z"/><path d="M12 13c0-4 3-6 7-6 0 4-2 7-7 7z"/><circle cx="12" cy="21" r="1.4" fill="#F6F1E2" stroke="none"/></svg>
+        <h3>ECOGROW KIT</h3>
+        <div class="sub">Maceta + semillas + manual + QR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section" id="insight">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lo que encontramos</div>
+      <h2>La gente sí quiere cultivar. Le falta el empujón correcto.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">37.8%</div>
+        <div class="stat-label">no cultiva en casa por falta de tiempo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">28.9%</div>
+        <div class="stat-label">no lo hace por falta de conocimiento</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">82.2%</div>
+        <div class="stat-label">mostró intención de compra del kit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="includes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">El kit</div>
+      <h2>Cinco piezas, un solo objetivo: que no falles en el intento.</h2>
+    </div>
+    <div class="includes-grid">
+      <div class="include-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16l-1.5 10a2 2 0 01-2 1.7H7.5a2 2 0 01-2-1.7L4 9z"/><path d="M9 9V6a3 3 0 016 0v3"/></svg>
+        <h4>Maceta biodegradable</h4>
+        <p>Se descompone en la tierra junto con la raíz. No hay trasplante que arriesgue la planta.</p>
+      </div>
+      <div class="include-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        <h4>Semillas orgánicas</h4>
+        <p>Variedades seleccionadas por su tasa de germinación alta, ideales para principiantes.</p>
+      </div>
+      <div class="include-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 20V10l7-6 7 6v10"/></svg>
+        <h4>Sustrato ecológico</h4>
+        <p>Mezcla lista para usar, ya balanceada en nutrientes. No necesitas comprar nada más.</p>
+      </div>
+      <div class="include-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <h4>Manual + código QR</h4>
+        <p>Guía física paso a paso, más un video corto en tu celular para cada etapa del cultivo.</p>
+      </div>
+      <div class="include-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3v4M3 7h4M17 13v4M15 15h4"/><circle cx="12" cy="17" r="3"/></svg>
+        <h4>Etiquetas plantables</h4>
+        <p>Marca qué sembraste; cuando ya no las necesitas, también se biodegradan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section" id="timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">De la maceta a la primera hoja</div>
+      <h2>Así se ve el proceso, semana a semana</h2>
+      <p class="desc">Cada etapa viene marcada en el manual, con qué esperar y qué hacer si algo no luce bien.</p>
+    </div>
+    <div class="tline">
+      <div class="tline-track"></div>
+      <div class="tline-row">
+        <div class="tstop">
+          <div class="dot"></div>
+          <div class="day">Día 0</div>
+          <h4>Siembra</h4>
+          <p>Semilla en el sustrato húmedo, maceta en un lugar con luz indirecta.</p>
+        </div>
+        <div class="tstop">
+          <div class="dot"></div>
+          <div class="day">Día 3–5</div>
+          <h4>Germinación</h4>
+          <p>Aparece el primer brote. Riego ligero cada dos días.</p>
+        </div>
+        <div class="tstop">
+          <div class="dot"></div>
+          <div class="day">Día 7–10</div>
+          <h4>Primeras hojas</h4>
+          <p>Las hojas verdaderas se abren. Es el momento de más luz directa.</p>
+        </div>
+        <div class="tstop">
+          <div class="dot"></div>
+          <div class="day">Día 14</div>
+          <h4>Crecimiento activo</h4>
+          <p>El tallo se fortalece. Riego regular según la guía del manual.</p>
+        </div>
+        <div class="tstop">
+          <div class="dot"></div>
+          <div class="day">Día 21+</div>
+          <h4>Planta establecida</h4>
+          <p>Lista para su maceta definitiva o para quedarse en la biodegradable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Por qué biodegradable</div>
+      <h2>El material también es parte del producto</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="eyebrow">Insight de mercado</div>
+        <h3>73.3% prefiere la maceta biodegradable sobre una tradicional</h3>
+        <p>No es solo una decisión ecológica. Reduce el riesgo de dañar la raíz al trasplantar, así que también es una decisión práctica.</p>
+      </div>
+      <div class="why-card">
+        <div class="eyebrow">Impacto</div>
+        <h3>Menos plástico, menos pasos</h3>
+        <p>La maceta se planta directamente en tierra: no hay que desenraizar, no hay que comprar una maceta aparte, no queda plástico de un solo uso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div class="wrap">
+    <div class="price-box">
+      <div>
+        <div class="eyebrow">Precio</div>
+        <h3>Un kit completo, un solo pago.</h3>
+        <p>Incluye maceta, semillas, sustrato, manual con QR y etiquetas plantables. Sin suscripción, sin compras adicionales.</p>
+        <div style="margin-top:24px;">
+          <a class="btn btn-solid" href="#">Comprar kit</a>
+        </div>
+      </div>
+      <div class="price-figure">
+        <span class="unit">precio de referencia</span>
+        <div class="range">₡5,000–₡10,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Empieza a cultivar hoy.</h3>
+      <div class="foot-links">
+        <a href="#insight">Por qué</a>
+        <a href="#includes">Qué incluye</a>
+        <a href="#timeline">Cómo crece</a>
+        <a href="#pricing">Precio</a>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Contacto</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>ECOGROW KIT — Proyecto final, Mercadeo I</span>
+    <span>Costa Rica</span>
+  </div>
+</footer>
+
+</body>
+</html>
